@@ -80,3 +80,22 @@ resource "kubernetes_deployment_v1" "nginx" {
     }
   }
 }
+
+# Kubernetes service resource for nginx deployment
+resource "kubernetes_service_v1" "nginx" {
+  metadata {
+    name = "nginx-example"
+  }
+  spec {
+    selector = {
+      App = kubernetes_deployment_v1.nginx.spec.0.template.0.metadata[0].labels.App
+    }
+    port {
+      node_port   = 30201
+      port        = 80
+      target_port = 80
+    }
+
+    type = "NodePort"
+  }
+}
