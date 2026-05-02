@@ -44,7 +44,7 @@ resource "kubernetes_deployment_v1" "nginx" {
   }
 
   spec {
-    replicas = 2
+    replicas = 4
     selector {
       match_labels = {
         App = "ScalableNginxExample"
